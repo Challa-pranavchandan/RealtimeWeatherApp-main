@@ -22,7 +22,7 @@ RealtimeWeatherApp-main/
 ├── .env                     # Local environment variables (OPENWEATHER_API_KEY, gitignored)
 ├── .env.example             # Example environment variable template
 ├── .gitignore               # Ignores .env
-├── server.js                # Zero-dependency Node.js static server & OpenWeatherMap API proxy
+├── dev-server.js            # Zero-dependency Node.js static server & OpenWeatherMap API proxy
 ├── index.html               # App shell, header/search UI, dashboard containers, and 404 view
 ├── favicon.svg              # App favicon
 ├── README.md                # Project documentation
@@ -44,7 +44,7 @@ RealtimeWeatherApp-main/
 2. **Location Resolution (`route.js`)**:
    - `#/current-location` calls `navigator.geolocation.getCurrentPosition` and passes `lat` and `lon` to `updateWeather(lat, lon)`.
    - `#/weather?lat=...&lon=...` parses the coordinates from the URL hash and calls `updateWeather(lat, lon)`.
-3. **Data Fetching (`api.js`, `app.js`, `server.js`)**: `updateWeather` clears the dashboard, shows the loading overlay, and calls `fetchData()` against local proxy routes (`/api/weather`, `/api/reverse`, `/api/air_pollution`, `/api/forecast`, `/api/geo`). `server.js` reads `OPENWEATHER_API_KEY` from `.env` and forwards requests to OpenWeatherMap without exposing the key to the browser.
+3. **Data Fetching (`api.js`, `app.js`, `dev-server.js`)**: `updateWeather` clears the dashboard, shows the loading overlay, and calls `fetchData()` against local proxy routes (`/api/weather`, `/api/reverse`, `/api/air_pollution`, `/api/forecast`, `/api/geo`). `dev-server.js` reads `OPENWEATHER_API_KEY` from `.env` and forwards requests to OpenWeatherMap without exposing the key to the browser.
 4. **Rendering (`app.js` & `module.js`)**: Responses are formatted using timezone-adjusted helpers (`getDate`, `getTime`, `getHours`, `mps_to_kmh`, `aqiText`) and injected into the DOM.
 
 ## Running Locally
@@ -58,7 +58,7 @@ RealtimeWeatherApp-main/
 2. Start the Node.js server (requires Node.js; no `npm install` needed):
 
    ```bash
-   node server.js
+   node dev-server.js
    ```
 
 3. Open `http://localhost:8000` in your browser.

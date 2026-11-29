@@ -23,9 +23,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Syntax check server and API functions
+      - name: Syntax check dev server and API functions
         run: |
-          node --check server.js
+          node --check dev-server.js
           for f in api/*.js; do node --check "$f"; done
 
       - name: Install Vercel CLI
