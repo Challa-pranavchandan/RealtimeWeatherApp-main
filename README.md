@@ -62,3 +62,21 @@ RealtimeWeatherApp-main/
    ```
 
 3. Open `http://localhost:8000` in your browser.
+
+## Deploying to Vercel
+
+This project includes Vercel Serverless Functions in `api/` (`weather.js`, `forecast.js`, `air_pollution.js`, `reverse.js`, `geo.js`) so the OpenWeatherMap API key stays server-side in production as well.
+
+1. Push the repository to GitHub/GitLab/Bitbucket or deploy directly with the Vercel CLI (`npx vercel`).
+2. In your Vercel project settings, add the environment variable:
+   - `OPENWEATHER_API_KEY` = your OpenWeatherMap API key
+3. Deploy (no build step or `npm install` required; static files are served from the root and `/api/*` routes map to `api/*.js`).
+
+## CI/CD Pipeline (GitHub Actions)
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically runs a syntax check and deploys to Vercel whenever code is pushed to `main` (production) or opened in a pull request targeting `main` (preview).
+
+To enable it in your GitHub repository, add these **Repository Secrets** (`Settings → Secrets and variables → Actions`):
+- `VERCEL_TOKEN` — Your Vercel personal/team token
+- `VERCEL_ORG_ID` — Your Vercel team/org ID (from `.vercel/project.json`)
+- `VERCEL_PROJECT_ID` — Your Vercel project ID (from `.vercel/project.json`)
